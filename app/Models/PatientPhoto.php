@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
 class PatientPhoto extends Model
 {
@@ -50,7 +51,24 @@ class PatientPhoto extends Model
 
     public function url(): string
     {
-        return asset('storage/'.$this->path);
+        return route('patients.photos.view', ['patient' => $this->patient_id, 'photo' => $this]);
+    }
+
+    public function mimeType(): string
+    {
+        $extension = strtolower(pathinfo($this->original_name ?: '', PATHINFO_EXTENSION));
+
+        return match ($extension) {
+            'jpg', 'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'gif' => 'image/gif',
+            'webp' => 'image/webp',
+            'bmp' => 'image/bmp',
+            'svg' => 'image/svg+xml',
+            'heic' => 'image/heic',
+            'heif' => 'image/heif',
+            default => $this->mimeTypeFromFile(),
+        };
     }
 
     public function downloadFilename(): string
@@ -58,5 +76,16 @@ class PatientPhoto extends Model
         $name = $this->original_name ?: basename($this->path);
 
         return preg_replace('/[^\w.\-]+/u', '_', $name) ?: 'case-photo-'.$this->id.'.jpg';
+    }
+
+    private function mimeTypeFromFile(): string
+    {
+        if (! $this->path || ! Storage::disk('public')->exists($this->path)) {
+            return 'application/octet-stream';
+        }
+
+        $mime = @mime_content_type(Storage::disk('public')->path($this->path));
+
+        return is_string($mime) && str_starts_with($mime, 'image/') ? $mime : 'application/octet-stream';
     }
 }
