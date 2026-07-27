@@ -122,6 +122,8 @@ Route::middleware('auth')->group(function () {
             ->name('patients.case-data-zip.download');
         Route::get('patients/{patient}/photos/download-all', [PatientController::class, 'downloadAllPhotos'])
             ->name('patients.photos.download-all');
+        Route::get('patients/{patient}/photos/{photo}', [PatientController::class, 'viewPhoto'])
+            ->name('patients.photos.view');
         Route::get('patients/{patient}/photos/{photo}/download', [PatientController::class, 'downloadPhoto'])
             ->name('patients.photos.download');
         Route::get('patients/{patient}/messages', [PatientCaseMessageController::class, 'index'])

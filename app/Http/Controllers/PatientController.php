@@ -295,6 +295,25 @@ class PatientController extends Controller
         ]);
     }
 
+    public function viewPhoto(Patient $patient, PatientPhoto $photo): BinaryFileResponse
+    {
+        $this->authorize('view', $patient);
+
+        if ($photo->patient_id !== $patient->id) {
+            abort(404);
+        }
+
+        $disk = Storage::disk('public');
+
+        if (! $disk->exists($photo->path)) {
+            abort(404, 'Photo file not found.');
+        }
+
+        return response()->file($disk->path($photo->path), [
+            'Content-Type' => $photo->mimeType(),
+        ]);
+    }
+
     public function downloadPhoto(Patient $patient, PatientPhoto $photo): BinaryFileResponse
     {
         $this->authorize('view', $patient);
@@ -309,7 +328,9 @@ class PatientController extends Controller
             abort(404, 'Photo file not found.');
         }
 
-        return response()->download($disk->path($photo->path), $photo->downloadFilename());
+        return response()->download($disk->path($photo->path), $photo->downloadFilename(), [
+            'Content-Type' => $photo->mimeType(),
+        ]);
     }
 
     public function downloadAllPhotos(Request $request, Patient $patient): BinaryFileResponse
