@@ -67,7 +67,7 @@
 
     <form class="ig-chat-compose" id="case-chat-form" enctype="multipart/form-data" autocomplete="off">
         <input type="file" id="case-chat-file" name="attachment" class="d-none" accept="*/*">
-        <button type="button" class="ig-chat-attach" id="case-chat-attach-btn" title="Attach a file (max 25 MB)">
+        <button type="button" class="ig-chat-attach" id="case-chat-attach-btn" title="Attach a file (max 99 MB)">
             <i class="zmdi zmdi-attachment-alt"></i>
         </button>
         <div class="ig-chat-input-wrap">

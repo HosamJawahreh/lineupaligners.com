@@ -32,7 +32,7 @@
             @if($showSeen)
             <span class="ig-msg-seen">Seen</span>
             @endif
-            <span class="ig-msg-time">{{ $message->created_at?->format('g:i A') }}</span>
+            <span class="ig-msg-time">{{ $message->created_at?->format('D, d M Y · g:i A') }}</span>
         </div>
     </div>
 </div>

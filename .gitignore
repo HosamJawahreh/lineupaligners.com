@@ -25,3 +25,10 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Server secrets and local-only files
+.env
+.env.*
+!.env.example
+DO_NOT_UPLOAD_HERE
+*.bak_chat_fixes

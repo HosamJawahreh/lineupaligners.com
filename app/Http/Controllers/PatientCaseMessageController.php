@@ -18,8 +18,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PatientCaseMessageController extends Controller
 {
-    /** 25 MB — all file types allowed */
-    private const ATTACHMENT_MAX_KB = 25600;
+    /** 99 MB — all file types allowed */
+    private const ATTACHMENT_MAX_KB = 96679;
 
     public function index(Request $request, Patient $patient): JsonResponse
     {
