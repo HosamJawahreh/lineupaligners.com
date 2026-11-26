@@ -24,10 +24,10 @@
             <ol class="settings-workflow-stages m-b-0 pl-3">
                 <li><strong>Case created</strong> — Doctor submits case with patient data &amp; scans</li>
                 <li><strong>Treatment plan</strong> — LineUp admin uploads manufacture plan</li>
-                <li><strong>Modification</strong> — Optional step between plan and review. Doctor may request changes (new scans); LineUp uploads a revised plan before approval.</li>
+                <li><strong>Modification</strong> — Open only while the treatment plan is not yet approved. The doctor may request changes; LineUp uploads a revised plan. Approving the plan closes modifications.</li>
                 <li><strong>Doctor review</strong> — Assigned doctor approves or rejects the plan (may repeat after modification)</li>
-                <li><strong>Approved</strong> — All stages approved; ready for manufacturing</li>
-                <li><strong>Manufactured</strong> — LineUp admin confirms physical production (closes modifications)</li>
+                <li><strong>Approved</strong> — Plan approved; modifications are closed and the case is ready for manufacturing</li>
+                <li><strong>Manufactured</strong> — LineUp admin confirms physical production</li>
                 <li><strong>Refinement</strong> — Doctor orders refinement for returning patients</li>
             </ol>
             <p class="text-muted small m-t-15 m-b-0">The progress bar shows Modification between Treatment plan and Doctor review. If no modification is requested, that step is marked as skipped. Doctor role permissions control workflow actions; plan upload and manufacturing remain admin-only.</p>

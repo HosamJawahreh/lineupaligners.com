@@ -42,9 +42,14 @@ class PatientCaseModificationController extends Controller
         }
 
         if (! $patient->canRequestModification()) {
+            $plan = $patient->modificationTargetPlan();
+            $message = $plan?->isApproved()
+                ? 'Modifications are closed because this treatment plan is already approved.'
+                : 'You can request a modification only while the treatment plan is not yet approved, and no modification is already in progress.';
+
             return $this->redirectToTab(
                 $patient,
-                'You can request a modification any time after a treatment plan is uploaded and before the case is manufactured, when no modification is already in progress.',
+                $message,
                 'error'
             );
         }

@@ -101,7 +101,7 @@
             if ($trigger.val() === 'approved') {
                 options.title = $trigger.data('confirmTitle') || 'Approve treatment plan?';
                 options.text = $trigger.data('confirmText')
-                    || 'Approve this plan for manufacture? You may still request a modification before manufacturing begins.';
+                    || 'Approve this plan for manufacture? Modifications close once the plan is approved.';
                 options.icon = 'success';
                 options.confirmButtonText = $trigger.data('confirmBtn') || 'Approve for manufacture';
                 options.confirmButtonClass = 'lineup-confirm-btn--success';

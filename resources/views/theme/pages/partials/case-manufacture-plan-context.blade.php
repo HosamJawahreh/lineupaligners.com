@@ -129,7 +129,7 @@
         @elseif($isActiveCtx && $canUploadTreatmentPlan && $fullPlan?->isPending())
         <p class="mfg-plan__locked-note"><i class="zmdi zmdi-lock"></i> Awaiting doctor review — upload is disabled until the plan is rejected.</p>
         @elseif($isActiveCtx && $canUploadTreatmentPlan && $fullPlan?->isApproved() && ! $patient->hasActiveModificationFor(null) && ! $isDivided)
-        <p class="mfg-plan__locked-note mfg-plan__locked-note--ok"><i class="zmdi zmdi-check-circle"></i> This plan is approved. No further upload is required until the doctor requests a modification.</p>
+        <p class="mfg-plan__locked-note mfg-plan__locked-note--ok"><i class="zmdi zmdi-check-circle"></i> This plan is approved. Modifications are closed.</p>
         @endif
 
         @if($isDivided && $isActiveCtx && in_array($ctxType, ['original', 'refinement'], true))

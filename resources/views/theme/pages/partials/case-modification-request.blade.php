@@ -13,7 +13,7 @@
     <header class="case-modification__head">
         <h3 class="case-modification__title">Request Modification</h3>
         <p class="case-modification__subtitle">
-            Request plan changes any time after a treatment plan is uploaded and before the case is manufactured — whether the plan is awaiting your review, rejected, or already approved. Upload scans, photos, and notes here; view them under <strong>3D Scans &amp; Photos</strong> and the revised plan under <strong>Treatment Plan</strong>.
+            Request plan changes only while the treatment plan is still awaiting review or was sent back for changes. Approving the plan closes modifications. Upload scans, photos, and notes here; view them under <strong>3D Scans &amp; Photos</strong> and the revised plan under <strong>Treatment Plan</strong>.
         </p>
     </header>
 
@@ -133,6 +133,11 @@
                     <i class="zmdi zmdi-info-outline" aria-hidden="true"></i>
                     <p>No modification can be started yet. LineUp must upload a treatment plan first.</p>
                 </div>
+                @elseif($activePlan?->isApproved())
+                <div class="case-modification__notice case-modification__notice--info">
+                    <i class="zmdi zmdi-lock" aria-hidden="true"></i>
+                    <p>This treatment plan is approved. Modifications are closed. LineUp will manufacture this plan. Use <strong>Order Refinement</strong> after the case is manufactured if the patient needs continued treatment.</p>
+                </div>
                 @else
                 <div class="case-modification__notice case-modification__notice--info">
                     <i class="zmdi zmdi-info-outline" aria-hidden="true"></i>
@@ -157,13 +162,13 @@
                 </div>
                 @elseif($hasPlanInCycle && $activePlan?->isApproved())
                 <div class="case-modification__notice case-modification__notice--info">
-                    <i class="zmdi zmdi-account" aria-hidden="true"></i>
+                    <i class="zmdi zmdi-lock" aria-hidden="true"></i>
                     <p>
-                        The current plan is approved.
+                        This treatment plan is approved. Modifications are closed.
                         @if($patient->doctor)
-                        <strong>Dr. {{ $patient->doctor->fullName() }}</strong> can request a modification from this tab before manufacture.
+                        <strong>Dr. {{ $patient->doctor->fullName() }}</strong> can request changes only while a plan is still awaiting review.
                         @else
-                        The assigned doctor can request a modification from this tab before manufacture.
+                        The assigned doctor can request changes only while a plan is still awaiting review.
                         @endif
                     </p>
                 </div>

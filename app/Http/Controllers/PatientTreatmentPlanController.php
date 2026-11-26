@@ -142,7 +142,7 @@ class PatientTreatmentPlanController extends Controller
         if ($validated['decision'] === 'approved') {
             $message = $plan->refinement_id
                 ? 'Refinement plan approved. LineUp will mark this refinement cycle as manufactured when production is complete.'
-                : 'Treatment plan approved. You may request another modification before manufacture, or wait for LineUp to mark the case as manufactured.';
+                : 'Treatment plan approved. Modifications are closed. LineUp will mark the case as manufactured when production is complete.';
             $tab = 'manufacture-plan';
         } else {
             $message = 'Modification ordered. LineUp will prepare a revised plan from your notes. Add scans on the Modification tab if needed.';
@@ -288,7 +288,7 @@ class PatientTreatmentPlanController extends Controller
             if ($patient->hasActiveRefinement() && $current->refinement_id) {
                 return $this->redirectToTab(
                     $patient,
-                    'This refinement plan is already approved. The doctor must request a modification before you can upload a revised plan.',
+                    'This refinement plan is already approved. Modifications are closed. Mark the refinement cycle manufactured when production is complete.',
                     'error',
                     $stageNumber
                 );
@@ -296,7 +296,7 @@ class PatientTreatmentPlanController extends Controller
 
             return $this->redirectToTab(
                 $patient,
-                'This plan is already approved. The doctor must request a modification or refinement before you can upload a revised plan.',
+                'This plan is already approved. Modifications are closed. Mark the case manufactured when production is complete.',
                 'error',
                 $stageNumber
             );

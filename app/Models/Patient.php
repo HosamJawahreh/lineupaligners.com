@@ -860,10 +860,11 @@ class Patient extends Model
     }
 
     /**
-     * Doctor may request modification throughout the active case cycle:
-     * from the first treatment plan upload until LineUp marks manufactured (pending, rejected, or approved).
+     * Doctor may request a modification only while the current plan is not approved
+     * (awaiting review or rejected). Approving the plan closes modifications.
      *
-     * Blocked only while an active modification is waiting for LineUp to upload a revised plan.
+     * Also blocked while an active modification is waiting for LineUp to upload a revised plan,
+     * and after the case cycle is marked manufactured.
      */
     public function canRequestModification(?int $stageNumber = null): bool
     {
@@ -881,7 +882,7 @@ class Patient extends Model
             return false;
         }
 
-        return $plan->isPending() || $plan->isRejected() || $plan->isApproved();
+        return $plan->isPending() || $plan->isRejected();
     }
 
     /** Active modification waiting for LineUp to upload a revised plan (not yet pending review). */

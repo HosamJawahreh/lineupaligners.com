@@ -6,9 +6,9 @@
         <strong>Ready to mark case cycle complete</strong>
         <p>
             @if($dividedCase)
-                All required manufacturing stages are recorded. Confirm the case cycle is complete to close modifications and allow refinement when the patient returns.
+                All required manufacturing stages are recorded. Modifications are closed. Confirm the case cycle is complete so the doctor can order a refinement when the patient returns.
             @else
-                The doctor approved the treatment plan{{ $patient->hasActiveRefinement() ? ' for this refinement cycle' : '' }}. Confirm manufacturing is complete to close modifications and allow refinement when the patient returns.
+                The doctor approved the treatment plan{{ $patient->hasActiveRefinement() ? ' for this refinement cycle' : '' }}. Modifications are closed. Confirm manufacturing is complete so the doctor can order a refinement when the patient returns.
             @endif
         </p>
         <form method="post" action="{{ route('patients.mark-manufactured', $patient) }}" class="mfg-plan__mark-form">
